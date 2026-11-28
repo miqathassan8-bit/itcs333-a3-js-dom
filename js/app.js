@@ -4,3 +4,36 @@
 // using event delegation on #todo-list.
 
 // TODO: your code here
+document.addEventListener('DOMContentLoaded', function() {
+  let form = document.getElementById('todo-form');
+  let input = document.getElementById('todo-input');
+  let errorMsg = document.getElementById('error-msg');
+  let list = document.getElementById('todo-list');
+  let counter = document.getElementById('counter');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let text = input.value.trim();
+
+    if (text === '') {
+      errorMsg.classList.remove('hidden');
+      return;
+    }
+    errorMsg.classList.add('hidden');
+
+    let li = document.createElement('li');
+    let span = document.createElement('span');
+    span.className = 'item-text';
+    span.textContent = text;
+
+    let btn = document.createElement('button');
+    btn.className = 'delete-btn';
+    btn.textContent = 'Delete';
+
+    li.appendChild(span);
+    li.appendChild(btn);
+    list.appendChild(li);
+    input.value = '';
+  });
+
+});
