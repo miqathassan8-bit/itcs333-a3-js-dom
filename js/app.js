@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', function() {
   let list = document.getElementById('todo-list');
   let counter = document.getElementById('counter');
 
+  function updateCounter() {
+    let done = list.querySelectorAll('.completed').length;
+    let left = list.children.length - done;
+    counter.textContent = left + ' items left';
+  }
+
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     let text = input.value.trim();
@@ -34,6 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
     li.appendChild(btn);
     list.appendChild(li);
     input.value = '';
+    updateCounter();
   });
 
   list.addEventListener('click', function(e) {
@@ -42,7 +49,8 @@ document.addEventListener('DOMContentLoaded', function() {
     } else if (e.target.className === 'item-text') {
       e.target.parentNode.classList.toggle('completed');   
     }
+    updateCounter();
   });
-  
+
 });
 
