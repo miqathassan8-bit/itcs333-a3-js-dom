@@ -36,4 +36,13 @@ document.addEventListener('DOMContentLoaded', function() {
     input.value = '';
   });
 
+  list.addEventListener('click', function(e) {
+    if (e.target.className === 'delete-btn') {
+      list.removeChild(e.target.parentNode);
+    } else if (e.target.className === 'item-text') {
+      e.target.parentNode.classList.toggle('completed');   
+    }
+  });
+  
 });
+
