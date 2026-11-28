@@ -10,11 +10,24 @@ document.addEventListener('DOMContentLoaded', function() {
   let errorMsg = document.getElementById('error-msg');
   let list = document.getElementById('todo-list');
   let counter = document.getElementById('counter');
+  let currentFilter = 'all';
 
   function updateCounter() {
     let done = list.querySelectorAll('.completed').length;
     let left = list.children.length - done;
     counter.textContent = left + ' items left';
+  }
+
+  function showItems() {   
+    for (let li of list.children) {
+      if (currentFilter === 'active' && li.className === 'completed') {
+        li.style.display = 'none';
+      } else if (currentFilter === 'done' && li.className !== 'completed') {
+        li.style.display = 'none';
+      } else {
+        li.style.display = '';
+      }
+    }
   }
 
   form.addEventListener('submit', function(e) {
@@ -41,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function() {
     list.appendChild(li);
     input.value = '';
     updateCounter();
+    showItems();
   });
 
   list.addEventListener('click', function(e) {
@@ -50,7 +64,22 @@ document.addEventListener('DOMContentLoaded', function() {
       e.target.parentNode.classList.toggle('completed');   
     }
     updateCounter();
+    showItems();
   });
 
+  document.getElementById('filter-all').addEventListener('click', function() {   
+    currentFilter = 'all';
+    showItems();
+  });
+
+  document.getElementById('filter-active').addEventListener('click', function() {
+    currentFilter = 'active';
+    showItems();
+  });
+
+  document.getElementById('filter-done').addEventListener('click', function() {
+    currentFilter = 'done';
+    showItems();
+  });  
 });
 
